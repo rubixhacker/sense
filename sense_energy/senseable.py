@@ -213,6 +213,10 @@ class Senseable(SenseableBase):
             self._monitor = json["monitor_overview"]["monitor"]
         return self._monitor
 
+    def get_all_devices(self):
+        """Get all devices from API."""
+        return self._api_call(f"app/monitors/{self.sense_monitor_id}/devices/overview")
+
     def get_discovered_device_names(self):
         """Get list of device names from API."""
         json = self._api_call(f"app/monitors/{self.sense_monitor_id}/devices")
