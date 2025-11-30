@@ -243,9 +243,13 @@ class ASyncSenseable(SenseableBase):
             self._monitor = json["monitor_overview"]["monitor"]
         return self._monitor
 
+    async def get_all_devices(self):
+        """Get all devices from API."""
+        return await self._api_call(f"app/monitors/{self.sense_monitor_id}/devices/overview")
+
     async def fetch_devices(self) -> None:
         """Fetch discovered devices from API."""
-        json = await self._api_call(f"app/monitors/{self.sense_monitor_id}/devices/overview")
+        json = await self.get_all_devices()
         smart_plugs = {}
         for device in json["devices"]:
             if not device["tags"].get("DeviceListAllowed", True) or device["tags"].get("MergeId", None):
